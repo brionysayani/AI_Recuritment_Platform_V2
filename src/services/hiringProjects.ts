@@ -1,4 +1,11 @@
-import { supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import {
+  demoCandidates,
+  demoEvaluations,
+  demoJobPosts,
+  demoProjects,
+  demoProjectsWithStats,
+} from '../data/demoData';
 import type { HiringProject, ProjectWithStats, CvEvaluation, Candidate } from '../types/database';
 import type { JobType, ProjectStatus } from '../types/database';
 
@@ -86,6 +93,42 @@ async function attachCandidatesToEvaluations(evaluations: CvEvaluation[]): Promi
 
 // Fetch all candidates with their evaluation stats
 export async function fetchAllCandidates(): Promise<CandidateWithStats[]> {
+  if (!isSupabaseConfigured) {
+    const candidatesById = new Map<string, Candidate>(demoCandidates.map((candidate) => [candidate.id, candidate]));
+    const evaluationsByCandidate = new Map<string, EvaluationWithProject[]>();
+
+    for (const evaluation of demoEvaluations) {
+      if (!evaluation.candidate_id) continue;
+      const existing = evaluationsByCandidate.get(evaluation.candidate_id) ?? [];
+      existing.push({
+        ...evaluation,
+        hiring_project: demoProjects.find((project) => project.id === evaluation.hiring_project_id) ?? null,
+      });
+      evaluationsByCandidate.set(evaluation.candidate_id, existing);
+
+      if (!candidatesById.has(evaluation.candidate_id)) {
+        const fallbackCandidate = candidateFromEvaluation(evaluation);
+        if (fallbackCandidate) candidatesById.set(evaluation.candidate_id, fallbackCandidate);
+      }
+    }
+
+    return Array.from(candidatesById.values())
+      .map((candidate) => {
+        const allEvals = (evaluationsByCandidate.get(candidate.id) ?? []).sort((a, b) => evaluationDate(b) - evaluationDate(a));
+        const latest = allEvals[0];
+        const projectIds = new Set(allEvals.map((evaluation) => evaluation.hiring_project_id).filter(Boolean));
+
+        return {
+          ...candidate,
+          project_count: projectIds.size || allEvals.length,
+          latest_status: latest?.status ?? null,
+          latest_score: latest?.total_score ?? null,
+          latest_project_title: latest?.hiring_project?.title ?? null,
+        } as CandidateWithStats;
+      })
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }
+
   const [candidateResult, evaluationResult] = await Promise.all([
     supabase
       .from('candidates')
@@ -144,6 +187,14 @@ export async function fetchAllCandidates(): Promise<CandidateWithStats[]> {
 }
 
 export async function fetchDashboardEvaluations(): Promise<DashboardEvaluation[]> {
+  if (!isSupabaseConfigured) {
+    return demoEvaluations.map((evaluation) => ({
+      ...evaluation,
+      candidate: demoCandidates.find((candidate) => candidate.id === evaluation.candidate_id) ?? null,
+      hiring_project: demoProjects.find((project) => project.id === evaluation.hiring_project_id) ?? null,
+    }));
+  }
+
   const { data, error } = await supabase
     .from('cv_evaluations')
     .select(`
@@ -178,6 +229,10 @@ export async function fetchDashboardEvaluations(): Promise<DashboardEvaluation[]
 
 // Fetch all hiring projects with aggregated candidate stats
 export async function fetchProjectsWithStats(): Promise<ProjectWithStats[]> {
+  if (!isSupabaseConfigured) {
+    return demoProjectsWithStats;
+  }
+
   const { data: projects, error } = await supabase
     .from('hiring_projects')
     .select('*')
@@ -211,6 +266,10 @@ export async function fetchProjectsWithStats(): Promise<ProjectWithStats[]> {
 
 // Fetch a single hiring project by ID
 export async function fetchProjectById(id: string): Promise<HiringProject | null> {
+  if (!isSupabaseConfigured) {
+    return demoProjects.find((project) => project.id === id) ?? null;
+  }
+
   const { data, error } = await supabase
     .from('hiring_projects')
     .select('*')
@@ -223,6 +282,15 @@ export async function fetchProjectById(id: string): Promise<HiringProject | null
 
 // Fetch cv_evaluations for a project by exact hiring_project_id, then attach candidate data by candidate_id.
 export async function fetchEvaluationsForProject(projectId: string): Promise<CvEvaluation[]> {
+  if (!isSupabaseConfigured) {
+    return demoEvaluations
+      .filter((evaluation) => evaluation.hiring_project_id === projectId)
+      .map((evaluation) => ({
+        ...evaluation,
+        candidate: demoCandidates.find((candidate) => candidate.id === evaluation.candidate_id) ?? undefined,
+      }));
+  }
+
   const { data, error } = await supabase
     .from('cv_evaluations')
     .select('*')
@@ -513,6 +581,10 @@ export async function deleteHiringProject(projectId: string): Promise<void> {
 
 // Fetch job posts for a project
 export async function fetchJobPostsForProject(projectId: string) {
+  if (!isSupabaseConfigured) {
+    return demoJobPosts.filter((jobPost) => jobPost.hiring_project_id === projectId);
+  }
+
   const { data, error } = await supabase
     .from('job_posts')
     .select('*')
