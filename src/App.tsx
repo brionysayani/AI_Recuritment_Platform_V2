@@ -1,11 +1,9 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AuthProvider from './components/auth/AuthProvider';
-import ProtectedRoute from './components/auth/ProtectedRoute';
 import Layout from './components/layout/Layout';
 
 const Dashboard = lazy(() => import('./pages/Dashboard/Dashboard'));
-const Login = lazy(() => import('./pages/Login/Login'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail/ProjectDetail'));
 const CVEvaluator = lazy(() => import('./pages/CVEvaluator/CVEvaluator'));
 const HomeOverview = lazy(() => import('./pages/HomeOverview/HomeOverview'));
@@ -33,103 +31,76 @@ export default function App() {
         <Suspense fallback={<PageFallback />}>
           <Routes>
           <Route path="/" element={<Navigate to="/dashboard-home" replace />} />
-          <Route path="/login" element={<Login />} />
           <Route path="/ai-interview/invite/:token" element={<AIInterviewRoom />} />
           <Route path="/interview/:token" element={<AIInterviewRoom />} />
           <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <Dashboard />
+            </Layout>
           } />
           <Route path="/dashboard-home" element={
-            <ProtectedRoute>
-              <Layout>
-                <HomeOverview />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <HomeOverview />
+            </Layout>
           } />
           <Route path="/project/:id" element={
-            <ProtectedRoute>
-              <Layout>
-                <ProjectDetail />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <ProjectDetail />
+            </Layout>
           } />
           <Route path="/cv-evaluator" element={
-            <ProtectedRoute>
-              <Layout>
-                <CVEvaluator />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <CVEvaluator />
+            </Layout>
           } />
           <Route path="/ai-interviewer" element={
-            <ProtectedRoute>
-              <Layout>
-                <AIInterviewer />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <AIInterviewer />
+            </Layout>
           } />
           <Route path="/ai-calling" element={
-            <ProtectedRoute>
-              <Layout>
-                <AICalling />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <AICalling />
+            </Layout>
           } />
           <Route path="/interview-recordings" element={
-            <ProtectedRoute>
-              <Layout>
-                <InterviewRecordings />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <InterviewRecordings />
+            </Layout>
           } />
           <Route path="/interview-recordings/:projectId" element={
-            <ProtectedRoute>
-              <Layout>
-                <InterviewRecordings />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <InterviewRecordings />
+            </Layout>
           } />
           <Route path="/interview-sets" element={
-            <ProtectedRoute>
-              <Layout>
-                <InterviewSets />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <InterviewSets />
+            </Layout>
           } />
           <Route path="/profile" element={
-            <ProtectedRoute>
-              <Layout>
-                <Profile />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <Profile />
+            </Layout>
           } />
           <Route path="/evaluation-criteria" element={
-            <ProtectedRoute>
-              <Layout>
-                <EvaluationCriteria />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <EvaluationCriteria />
+            </Layout>
           } />
           <Route path="/candidates" element={
-            <ProtectedRoute>
-              <Layout>
-                <Candidates />
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <Candidates />
+            </Layout>
           } />
           {/* Placeholder Route for Sidebar Navigation */}
           <Route path="*" element={
-            <ProtectedRoute>
-              <Layout>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', flexDirection: 'column', color: '#6B7280' }}>
-                  <h2>Module Upcoming</h2>
-                  <p>This section is queued for development.</p>
-                </div>
-              </Layout>
-            </ProtectedRoute>
+            <Layout>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', flexDirection: 'column', color: '#6B7280' }}>
+                <h2>Module Upcoming</h2>
+                <p>This section is queued for development.</p>
+              </div>
+            </Layout>
           } />
           </Routes>
         </Suspense>
