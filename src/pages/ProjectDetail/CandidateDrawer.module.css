@@ -1,0 +1,626 @@
+/* ═══════════════════════════════════════════
+   CANDIDATE DRAWER — Brand-aligned redesign
+   Brand: recruitment red (#a6192e), rose-white bg
+   ═══════════════════════════════════════════ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 10, 12, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 100;
+}
+
+/* ── Panel shell ── */
+.drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 65vw;
+  min-width: 740px;
+  max-width: 1080px;
+  background: #fff9fa;
+  z-index: 101;
+  box-shadow: -16px 0 64px rgba(166, 25, 46, 0.08), -4px 0 20px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0.5; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── Brand accent bar at top ── */
+.accentBar {
+  height: 3px;
+  background: linear-gradient(90deg, #a6192e 0%, #c41e3a 50%, #e53935 100%);
+  flex-shrink: 0;
+}
+
+/* ── Header ── */
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px 10px;
+  flex-shrink: 0;
+}
+
+.drawerLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+.closeBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.closeBtn:hover {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ── Hero section ── */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 28px 18px;
+  flex-shrink: 0;
+}
+
+.avatarWrap {
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #a6192e 0%, #7a1020 100%);
+  color: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 16px rgba(166, 25, 46, 0.3);
+}
+
+.heroInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.candidateName {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.heroMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.heroTags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.appliedTag {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* Status colours */
+.status_New          { background: #F0F9FF; color: #0284C7; border-color: #BAE6FD; }
+.status_Screened     { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.status_Shortlisted  { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+.status_Under_Review { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+.status_Rejected     { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+
+/* ── Score ring ── */
+.scoreRing {
+  flex-shrink: 0;
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ringInner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ringScore {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+}
+
+/* ── Hero divider ── */
+.heroDivider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 0 28px;
+  flex-shrink: 0;
+}
+
+/* ── Body: two-column layout ── */
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  padding: 16px 28px 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+}
+
+/* ── Custom scrollbar styling ── */
+.col::-webkit-scrollbar {
+  width: 6px;
+}
+
+.col::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+.col::-webkit-scrollbar-thumb {
+  background: rgba(166, 25, 46, 0.15);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.col::-webkit-scrollbar-thumb:hover {
+  background: rgba(166, 25, 46, 0.3);
+}
+
+.col::-webkit-scrollbar-thumb:active {
+  background: rgba(166, 25, 46, 0.4);
+}
+
+/* ── Card ── */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cardRow {
+  display: flex;
+  gap: 10px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-secondary);
+}
+
+.cardIcon {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.cardIconBrand {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ── Fit breakdown ── */
+.scoreBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scoreRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scoreLabel {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  width: 68px;
+  flex-shrink: 0;
+}
+
+.scoreBar {
+  flex: 1;
+  height: 5px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.scoreBarFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scoreVal {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  width: 32px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.matchBadge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.strong   { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+.moderate { background: #FFF7ED; color: #B45309; border-color: #FED7AA; }
+.weak     { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+
+/* ── Source badge ── */
+.sourceBadge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 12px;
+  background: var(--color-primary-container);
+  color: var(--color-primary);
+  border: 1px solid #fcd5d9;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ── CV link/button ── */
+.cvLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 12px;
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1px solid #fcd5d9;
+  border-radius: 999px;
+  background: var(--color-primary-container);
+  transition: all 0.15s;
+  align-self: flex-start;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cvLink:hover {
+  background: #fce7e9;
+  border-color: var(--color-primary);
+}
+
+/* ── AI Summary card ── */
+.summaryCard {
+  border-color: #fcd5d9;
+  background: linear-gradient(135deg, #fff9fa 0%, #fff1f2 100%);
+}
+
+.aiBadgeText {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.summaryText {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* ── Tag clouds ── */
+.tagCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-content: flex-start;
+}
+
+.skillTag {
+  padding: 3px 9px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.companyTag {
+  padding: 3px 9px;
+  background: var(--color-primary-container);
+  border: 1px solid #fcd5d9;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.timelineList,
+.projectList {
+  display: grid;
+  gap: 8px;
+}
+
+.timelineItem,
+.projectItem {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
+}
+
+.timelineTitle,
+.projectName {
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.timelineMeta,
+.timelineDate,
+.projectItem p {
+  margin: 3px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.timelineDate {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.compactTagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.compactTagRow span {
+  padding: 3px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* ── Education list ── */
+.eduList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eduItem {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  padding-left: 12px;
+  position: relative;
+}
+
+.eduItem span,
+.eduItem small {
+  display: block;
+}
+
+.eduItem span {
+  font-weight: 750;
+}
+
+.eduItem small {
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.eduItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 12px 28px 16px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.footerRight {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.rejectBtn {
+  padding: 8px 20px;
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.rejectBtn:hover:not(:disabled) {
+  background: #FEE2E2;
+  border-color: #DC2626;
+}
+
+.shortlistBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.shortlistBtn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-container);
+}
+
+.advanceBtn {
+  padding: 8px 22px;
+  background: linear-gradient(135deg, #a6192e 0%, #c41e3a 100%);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 12px rgba(166, 25, 46, 0.3);
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+.advanceBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8b1325 0%, #a6192e 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(166, 25, 46, 0.4);
+}
+
+.rejectBtn:disabled,
+.shortlistBtn:disabled,
+.advanceBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spinner { animation: spin 0.8s linear infinite; }
